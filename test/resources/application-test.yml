@@ -1,0 +1,13 @@
+# Perfil exclusivo dos testes automatizados.
+# Usa H2 em memória para não tocar no PostgreSQL de desenvolvimento/produção.
+# Ativado por @ActiveProfiles("test") nas classes de teste.
+spring:
+  datasource:
+    url: jdbc:h2:mem:sgo;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+sgo:
+  anexos:
+    pasta: ${java.io.tmpdir}/sgo-anexos-test

@@ -1,0 +1,19 @@
+# Perfil padrão da aplicação (PostgreSQL).
+# Ativado automaticamente por spring.profiles.default=postgres em application.yml.
+# Também pode ser forçado com: java -jar sgo.jar --spring.profiles.active=postgres
+# Variáveis: DB_URL, DB_USER, DB_PASSWORD, SGO_ANEXOS_PASTA.
+#
+# A Versão 2.0 usa o banco sgo_v2, separado do banco sgo da Versão 1.0.
+# O mesmo vale para a pasta de anexos, que também é separada por versão.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/sgo_v2}
+    username: ${DB_USER:sgo}
+    password: ${DB_PASSWORD:sgo}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration

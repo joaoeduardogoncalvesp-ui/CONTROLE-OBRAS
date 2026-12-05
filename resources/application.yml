@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: sgo
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true
+  profiles:
+    default: postgres
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: America/Sao_Paulo
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      # O limite por arquivo de anexo continua em 5 MB (AnexoService, D02).
+      # O limite maior existe apenas para importar um backup completo.
+      max-file-size: 256MB
+      max-request-size: 260MB
+
+server:
+  port: 8080
+
+sgo:
+  seguranca:
+    senha-minima: 8
+    sessao-horas: 8
+    cookie-sessao: SGO_SESSAO
+    cookie-csrf: SGO_CSRF
+    cookie-secure: ${COOKIE_SECURE:false}
+  anexos:
+    # Pasta própria da Versão 2.0: separada da pasta da Versão 1.0 (~/sgo-anexos).
+    pasta: ${SGO_ANEXOS_PASTA:${user.home}/sgo-anexos-v2}
+    tamanho-maximo-mb: 5
