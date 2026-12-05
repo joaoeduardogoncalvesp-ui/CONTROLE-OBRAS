@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SGO - Locação de ferramentas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="styles.css?v=6" rel="stylesheet">
+</head>
+<body class="bg-light" data-page="locacoes">
+
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<div id="app" class="d-none">
+    <div id="layout-topo"></div>
+    <div class="container-fluid">
+        <div class="row">
+            <aside class="col-lg-2 bg-white border-end min-vh-100 p-3" id="layout-menu"></aside>
+            <main class="col-lg-10 p-4" id="conteudo">
+                <section class="pagina ativa" id="page-locacoes">
+                    <div class="page-header">
+                        <div>
+                            <h2 class="h4 mb-1"><i class="bi bi-box-seam me-2"></i>Locação de ferramentas</h2>
+                        </div>
+                        <button class="btn btn-sm btn-outline-dark" type="button" id="btn-pdf-locacoes">
+                            <i class="bi bi-file-earmark-pdf me-1"></i>PDF
+                        </button>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h3 class="h6 mb-0" id="titulo-form-locacao">
+                                <i class="bi bi-plus-circle me-1"></i>Nova locação
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="form-locacao" class="row g-3 align-items-end">
+                                <div class="col-md-4">
+                                    <label class="form-label small" for="locacao-fornecedor">Fornecedor</label>
+                                    <select class="form-select" id="locacao-fornecedor" required></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small" for="locacao-descricao">Equipamento</label>
+                                    <input class="form-control" id="locacao-descricao" maxlength="200"
+                                           placeholder="Ex.: Betoneira 400 L" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label small" for="locacao-quantidade">Quantidade</label>
+                                    <input type="number" step="0.01" min="0.01" class="form-control"
+                                           id="locacao-quantidade" placeholder="0" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label small" for="locacao-unidade">Unidade</label>
+                                    <input class="form-control" id="locacao-unidade" value="UN" maxlength="20">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small" for="locacao-valor">Valor da locação</label>
+                                    <input type="text" inputmode="decimal" class="form-control" id="locacao-valor"
+                                           data-moeda placeholder="0,00" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small" for="locacao-recorrencia">Recorrência do vencimento</label>
+                                    <select class="form-select" id="locacao-recorrencia" required>
+                                        <option value="DIARIA">Diária</option>
+                                        <option value="SEMANAL">Semanal</option>
+                                        <option value="QUINZENAL">Quinzenal</option>
+                                        <option value="MENSAL" selected>Mensal</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small" for="locacao-inicio">Data de início</label>
+                                    <input type="date" class="form-control" id="locacao-inicio" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small" for="locacao-vencimento">Data de vencimento</label>
+                                    <input type="date" class="form-control" id="locacao-vencimento" required>
+                                </div>
+                                <div class="col-12 d-flex gap-2 justify-content-end">
+                                    <button class="btn btn-outline-secondary d-none" type="button"
+                                            id="btn-cancelar-edicao-locacao">
+                                        <i class="bi bi-x-lg me-1"></i>Cancelar
+                                    </button>
+                                    <button class="btn btn-primary" type="submit" id="btn-locacao">
+                                        <i class="bi bi-check2-circle me-1"></i>Cadastrar locação
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h3 class="h6 mb-0"><i class="bi bi-list-ul me-1"></i>Locações da obra</h3>
+                            <span class="badge text-bg-light" id="locacoes-contagem"></span>
+                        </div>
+                        <div class="card-body">
+                            <div id="lista-locacoes" class="table-responsive"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</div>
+
+<div id="layout-modais"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="layout.js?v=6"></script>
+<script src="app.js?v=71"></script>
+</body>
+</html>
